@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCM Services LLC - WD Hours Dashboard</title>
+  <style>
+    :root {
+      --bg:#08040d;
+      --purple:#8a05be;
+      --purple2:#b517ff;
+      --text:#faf5ff;
+      --muted:#c7b7d8;
+      --line:rgba(255,255,255,.12);
+      --green:#7cf29a;
+      --blue:#8ec5ff;
+      --danger:#ff7777;
+      --yellow:#ffd166;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      padding:24px;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(181,23,255,.26), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(138,5,190,.27), transparent 30%),
+        linear-gradient(135deg,#07030b,#13081f 55%,#08040d);
+    }
+    .wrap { max-width:1250px; margin:auto; }
+    .hero,.panel,.kpi {
+      border:1px solid var(--line);
+      border-radius:28px;
+      background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      box-shadow:0 24px 60px rgba(0,0,0,.35);
+    }
+    .hero { padding:32px; margin-bottom:18px; position:relative; overflow:hidden; }
+    .hero:after {
+      content:"";
+      position:absolute;
+      right:-90px;
+      top:-90px;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:rgba(181,23,255,.18);
+    }
+    .brand {
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:flex-start;
+      position:relative;
+      z-index:1;
+    }
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:900;
+      font-size:24px;
+    }
+    .logo-mark {
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--purple),var(--purple2));
+      font-size:26px;
+      box-shadow:0 15px 35px rgba(138,5,190,.45);
+    }
+    .meta { text-align:right; color:var(--muted); line-height:1.55; }
+    h1 {
+      font-size:clamp(34px,5vw,60px);
+      line-height:1;
+      margin:30px 0 10px;
+      letter-spacing:-.04em;
+      position:relative;
+      z-index:1;
+    }
+    .subtitle {
+      color:var(--muted);
+      font-size:17px;
+      line-height:1.55;
+      max-width:820px;
+      position:relative;
+      z-index:1;
+    }
+    .kpi-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-bottom:18px;
+    }
+    .kpi { padding:22px; }
+    .label {
+      color:var(--muted);
+      font-size:12px;
+      text-transform:uppercase;
+      font-weight:800;
+      letter-spacing:.09em;
+      margin-bottom:10px;
+    }
+    .value {
+      font-weight:900;
+      font-size:clamp(27px,4vw,44px);
+      letter-spacing:-.04em;
+    }
+    .small { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.45; }
+    .green { color:var(--green); }
+    .blue { color:var(--blue); }
+    .danger { color:var(--danger); }
+    .yellow { color:var(--yellow); }
+    .panel { padding:24px; margin-bottom:18px; }
+    h2 { margin:0; font-size:24px; letter-spacing:-.02em; }
+    table { width:100%; border-collapse:collapse; margin-top:16px; overflow:hidden; border-radius:18px; }
+    th,td { padding:13px 12px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+    th { background:rgba(138,5,190,.22); color:#f1dcff; text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+    td span { color:var(--muted); font-size:12px; }
+    .project-header { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; margin-bottom:16px; }
+    .project-header p { color:var(--muted); margin:7px 0 0; }
+    .badge {
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      padding:9px 13px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .mini-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-bottom:16px; }
+    .mini {
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.045);
+      border:1px solid var(--line);
+    }
+    .mini span {
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      margin-bottom:8px;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+    .mini strong { font-size:22px; }
+    .bar {
+      height:14px;
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      margin:8px 0 18px;
+    }
+    .bar div {
+      height:100%;
+      background:linear-gradient(90deg,var(--purple),var(--purple2));
+      border-radius:999px;
+    }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .message {
+      padding:16px;
+      border-left:4px solid var(--purple2);
+      background:rgba(255,255,255,.045);
+      border-radius:14px;
+      color:#f0e4ff;
+      line-height:1.55;
+      margin-top:16px;
+    }
+    .footer { text-align:center; color:var(--muted); font-size:13px; margin:24px 0 8px; }
+    @media(max-width:950px) {
+      .kpi-grid { grid-template-columns:repeat(2,1fr); }
+      .mini-grid { grid-template-columns:repeat(2,1fr); }
+      .two { grid-template-columns:1fr; }
+      .meta { text-align:left; }
+      .brand { flex-direction:column; }
+    }
+    @media(max-width:620px) {
+      body { padding:12px; }
+      .hero,.panel,.kpi { border-radius:20px; padding:18px; }
+      .kpi-grid { grid-template-columns:1fr; }
+      th,td { font-size:12px; padding:10px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="brand">
+        <div class="logo">
+          <div class="logo-mark">H</div>
+          <div>HCM Services LLC<br><span style="font-size:13px;color:var(--muted);font-weight:700">WD Hours & Payment Control</span></div>
+        </div>
+        <div class="meta">
+          Rate: <strong>$21/hour</strong><br>
+          Generated: Apr 30, 2026<br>
+          File name: <strong>index.html</strong>
+        </div>
+      </div>
+      <h1>Financial Hours Dashboard</h1>
+      <p class="subtitle">
+        Professional dashboard for WD projects, with separate project totals, payment received,
+        pending balance, average hours, average amount, and detailed daily records.
+      </p>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Total Hours</div><div class="value">163.5h</div><div class="small">All WD projects combined</div></div>
+      <div class="kpi"><div class="label">Gross Amount</div><div class="value green">$3,433.50</div><div class="small">Before payments</div></div>
+      <div class="kpi"><div class="label">Already Paid</div><div class="value blue">$2,000.00</div><div class="small">Confirmed received</div></div>
+      <div class="kpi"><div class="label">Balance Due</div><div class="value danger">$1,433.50</div><div class="small">Still pending</div></div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Average Hours</div><div class="value">10.2188h</div><div class="small">Average per work entry</div></div>
+      <div class="kpi"><div class="label">Average Amount</div><div class="value">$214.59</div><div class="small">Average per work entry</div></div>
+      <div class="kpi"><div class="label">Total Entries</div><div class="value yellow">16</div><div class="small">Total work records</div></div>
+      <div class="kpi"><div class="label">Payment Progress</div><div class="value">58.2%</div><div class="small">Paid vs gross total</div></div>
+    </section>
+
+    <section class="panel">
+      <h2>Project Summary</h2>
+      <table>
+        <thead>
+          <tr><th>Project</th><th>Hours</th><th>Gross</th><th>Paid</th><th>Balance</th><th>Avg Hours</th><th>Share</th></tr>
+        </thead>
+        <tbody>
+      <tr>
+        <td><strong>WD – Project 1 (Previous Work)</strong><br><span>Partially Paid</span></td>
+        <td>134.5h</td>
+        <td>$2,824.50</td>
+        <td>$2,000.00</td>
+        <td class="danger">$824.50</td>
+        <td>11.2083h</td>
+        <td>82.3%</td>
+      </tr>
+    
+      <tr>
+        <td><strong>WD – Project 2 (New Project)</strong><br><span>Open</span></td>
+        <td>29h</td>
+        <td>$609.00</td>
+        <td>$0.00</td>
+        <td class="danger">$609.00</td>
+        <td>7.25h</td>
+        <td>17.7%</td>
+      </tr>
+    </tbody>
+      </table>
+    </section>
+
+    
+      <section class="panel">
+        <div class="project-header">
+          <div>
+            <h2>WD – Project 1 (Previous Work)</h2>
+            <p>Partially Paid • 12 entries • 82.3% of total hours</p>
+          </div>
+          <div class="badge">Partially Paid</div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini"><span>Total Hours</span><strong>134.5h</strong></div>
+          <div class="mini"><span>Gross</span><strong>$2,824.50</strong></div>
+          <div class="mini"><span>Paid</span><strong>$2,000.00</strong></div>
+          <div class="mini"><span>Balance</span><strong class="danger">$824.50</strong></div>
+          <div class="mini"><span>Average</span><strong>11.2083h</strong></div>
+          <div class="mini"><span>Avg Amount</span><strong>$235.38</strong></div>
+        </div>
+
+        <div class="bar"><div style="width:82.3%"></div></div>
+
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Time / Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>Apr 13</strong></td>
+            <td>7:30 AM - 5:30 PM</td>
+            <td>10h</td>
+            <td>$21.00</td>
+            <td>$210.00</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 14</strong></td>
+            <td>7:30 AM - 4:30 PM</td>
+            <td>9h</td>
+            <td>$21.00</td>
+            <td>$189.00</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 15</strong></td>
+            <td>8:00 AM - 3:30 PM</td>
+            <td>7.5h</td>
+            <td>$21.00</td>
+            <td>$157.50</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 16</strong></td>
+            <td>7:30 AM - 7:30 PM</td>
+            <td>12h</td>
+            <td>$21.00</td>
+            <td>$252.00</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Various</strong></td>
+            <td>Night hours / various nights</td>
+            <td>10h</td>
+            <td>$21.00</td>
+            <td>$210.00</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 17</strong></td>
+            <td>Started 7:30 AM</td>
+            <td>10h</td>
+            <td>$21.00</td>
+            <td>$210.00</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 19</strong></td>
+            <td>Started 8:30 AM</td>
+            <td>5h</td>
+            <td>$21.00</td>
+            <td>$105.00</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 20</strong></td>
+            <td>Started 7:30 AM</td>
+            <td>11.5h</td>
+            <td>$21.00</td>
+            <td>$241.50</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 21</strong></td>
+            <td>6:30 AM - 5:00 PM</td>
+            <td>10.5h</td>
+            <td>$21.00</td>
+            <td>$220.50</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 22</strong></td>
+            <td>6:30 AM - 2:00 PM / 9:30 PM - 12:30 AM</td>
+            <td>10.5h</td>
+            <td>$21.00</td>
+            <td>$220.50</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 23</strong></td>
+            <td>7:30 AM - 11:00 PM</td>
+            <td>15.5h</td>
+            <td>$21.00</td>
+            <td>$325.50</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Apr 23-24</strong></td>
+            <td>8:30 AM - 7:30 AM next day</td>
+            <td>23h</td>
+            <td>$21.00</td>
+            <td>$483.00</td>
+          </tr>
+        </tbody>
+        </table>
+      </section>
+    
+      <section class="panel">
+        <div class="project-header">
+          <div>
+            <h2>WD – Project 2 (New Project)</h2>
+            <p>Open • 4 entries • 17.7% of total hours</p>
+          </div>
+          <div class="badge">Open</div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini"><span>Total Hours</span><strong>29h</strong></div>
+          <div class="mini"><span>Gross</span><strong>$609.00</strong></div>
+          <div class="mini"><span>Paid</span><strong>$0.00</strong></div>
+          <div class="mini"><span>Balance</span><strong class="danger">$609.00</strong></div>
+          <div class="mini"><span>Average</span><strong>7.25h</strong></div>
+          <div class="mini"><span>Avg Amount</span><strong>$152.25</strong></div>
+        </div>
+
+        <div class="bar"><div style="width:17.7%"></div></div>
+
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Time / Description</th><th>Hours</th><th>Rate</th><th>Amount</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>Day 1</strong></td>
+            <td>8:30 AM - 4:00 PM</td>
+            <td>7.5h</td>
+            <td>$21.00</td>
+            <td>$157.50</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Day 2</strong></td>
+            <td>8:00 AM - 2:30 PM</td>
+            <td>6.5h</td>
+            <td>$21.00</td>
+            <td>$136.50</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Yesterday</strong></td>
+            <td>8:00 AM - 6:00 PM</td>
+            <td>10h</td>
+            <td>$21.00</td>
+            <td>$210.00</td>
+          </tr>
+        
+          <tr>
+            <td><strong>Today</strong></td>
+            <td>8:30 AM - 1:30 PM</td>
+            <td>5h</td>
+            <td>$21.00</td>
+            <td>$105.00</td>
+          </tr>
+        </tbody>
+        </table>
+      </section>
+    
+
+    <section class="two">
+      <div class="panel">
+        <h2>What You Have to Receive</h2>
+        <table>
+          <thead><tr><th>Description</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr><td>WD – Project 1 balance after $2,000 payment</td><td class="danger"><strong>$824.50</strong></td></tr>
+            <tr><td>WD – Project 2 current open balance</td><td class="danger"><strong>$609.00</strong></td></tr>
+            <tr><td><strong>Total balance due</strong></td><td class="danger"><strong>$1,433.50</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Message Ready to Send</h2>
+        <div class="message">
+          Hi, here is my updated work summary:<br><br>
+          WD – Project 1 balance due: <strong>$824.50</strong><br>
+          WD – Project 2 current balance: <strong>$609.00</strong><br>
+          Total balance due: <strong>$1,433.50</strong><br><br>
+          Total hours recorded: <strong>163.5 hours</strong>.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">HCM Services LLC • WD projects • Values calculated at $21/hour • Ready for GitHub Pages</div>
+  </div>
+</body>
+</html>
